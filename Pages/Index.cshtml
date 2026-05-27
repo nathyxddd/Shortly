@@ -1,0 +1,80 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="container">
+
+    <div class="row">
+
+        <div class="col-md-6 mx-auto">
+
+            <h1 class="fw-bold mb-3">
+                Shortly
+            </h1>
+
+            <div class="border rounded p-4 bg-white">
+
+                @if (!string.IsNullOrEmpty(Model.ShortUrl))
+                {
+                    <div class="alert alert-success">
+                        Link generado: <strong>@Model.ShortUrl</strong>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post">
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            URL inicial
+                        </label>
+
+                        <input type="url"
+                               name="Url"
+                               class="form-control"
+                               placeholder="Ingresa la URL para acortar"
+                               required />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold">
+                            Tu correo
+                        </label>
+
+                        <input type="email"
+                               name="Email"
+                               class="form-control"
+                               placeholder="Ingresa tu correo electrónico"
+                               required />
+
+                    </div>
+
+                    <div class="d-grid">
+
+                        <button type="submit" class="btn btn-primary">
+                            Cortar URL
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
